@@ -979,58 +979,176 @@ body {
   border-radius: 16px;
 }
 
-/* Wide Concert Stadium LED Wall / Backdrop Stage */
-.stage-led-wall {
-  width: clamp(340px, 50vw, 660px);
+/* ==========================================
+   Concert Stadium Rig: Box Truss, PA Line Arrays, LED Wall & Floor Monitors
+   ========================================== */
+.concert-stage-rig {
+  width: clamp(320px, 66vw, 820px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
   position: relative;
   z-index: 10;
 }
 
-.led-wall-truss {
+/* Overhead Metallic Box Truss & Rigging */
+.stage-rig-truss {
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   position: relative;
-  margin-bottom: 2px;
+  margin-bottom: 3px;
 }
 
-.truss-beam {
+.truss-drop-cable {
+  position: absolute;
+  top: -14px;
+  width: 2px;
+  height: 16px;
+  background: linear-gradient(180deg, transparent, #334155);
+}
+
+.truss-drop-cable.left {
+  left: 14%;
+}
+
+.truss-drop-cable.right {
+  right: 14%;
+}
+
+.truss-box-frame {
   width: 96%;
-  height: 3px;
-  background: linear-gradient(90deg, #1e2538 0%, #475569 50%, #1e2538 100%);
+  height: 10px;
+  background: linear-gradient(180deg, #334155 0%, #0f172a 55%, #1e293b 100%);
+  border-top: 1.5px solid #475569;
+  border-bottom: 1.5px solid #334155;
   border-radius: 2px;
-  box-shadow: 0 0 6px rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.8), 0 0 10px rgba(148, 163, 184, 0.12);
 }
 
-.moving-heads {
+.truss-lattice {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    -55deg,
+    transparent,
+    transparent 6px,
+    rgba(148, 163, 184, 0.28) 6px,
+    rgba(148, 163, 184, 0.28) 7.5px
+  ),
+  repeating-linear-gradient(
+    55deg,
+    transparent,
+    transparent 6px,
+    rgba(148, 163, 184, 0.22) 6px,
+    rgba(148, 163, 184, 0.22) 7.5px
+  );
+  pointer-events: none;
+}
+
+.truss-fixtures {
   display: flex;
-  justify-content: space-around;
-  width: 88%;
-  margin-top: 1px;
+  justify-content: space-between;
+  align-items: center;
+  width: 82%;
+  padding: 0 6px;
+  margin-top: -1px;
 }
 
 .head-light {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #818cf8;
-  box-shadow: 0 0 8px #818cf8, 0 0 16px rgba(129, 140, 248, 0.7);
+  width: 7px;
+  height: 6px;
+  border-radius: 1px 1px 50% 50%;
+  background: #e0e7ff;
+  border-top: 2px solid #1e293b;
+  box-shadow: 0 2px 8px #38bdf8, 0 0 14px rgba(129, 140, 248, 0.85);
+}
+
+.head-light:nth-child(3n+1) {
+  box-shadow: 0 2px 8px #06b6d4, 0 0 14px rgba(6, 182, 212, 0.85);
+}
+
+.head-light:nth-child(3n+2) {
+  box-shadow: 0 2px 8px #a855f7, 0 0 14px rgba(168, 85, 247, 0.85);
+}
+
+.head-light:nth-child(3n) {
+  box-shadow: 0 2px 8px #ec4899, 0 0 14px rgba(236, 72, 153, 0.85);
+}
+
+/* Proscenium Frame: Hanging PA Speakers + LED Screen */
+.stage-proscenium {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  position: relative;
+}
+
+/* Left & Right Hanging PA Line-Array Stacks */
+.stage-pa-array {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 30px;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+.pa-rig-frame {
+  width: 24px;
+  height: 4px;
+  background: #334155;
+  border-radius: 1px;
+}
+
+.pa-cabinet {
+  width: 26px;
+  height: 8px;
+  background: linear-gradient(180deg, #1e293b 0%, #090d16 100%);
+  border: 1px solid #334155;
+  border-radius: 2px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.stage-pa-array.left .pa-cabinet:nth-child(4) { transform: rotate(-3deg); width: 24px; }
+.stage-pa-array.left .pa-cabinet:nth-child(5) { transform: rotate(-6deg); width: 22px; }
+.stage-pa-array.right .pa-cabinet:nth-child(4) { transform: rotate(3deg); width: 24px; }
+.stage-pa-array.right .pa-cabinet:nth-child(5) { transform: rotate(6deg); width: 22px; }
+
+.pa-sub-floor {
+  width: 28px;
+  height: 12px;
+  margin-top: 3px;
+  background: #0b0f19;
+  border: 1px solid #1e293b;
+  border-radius: 2px;
+}
+
+.stage-led-wall {
+  width: clamp(320px, 50vw, 660px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 10;
 }
 
 .led-wall-screen {
   width: 100%;
-  height: clamp(52px, 6.8vw, 76px);
-  background: #060810;
-  border: 1.5px solid rgba(255, 255, 255, 0.18);
-  border-radius: 8px;
+  height: clamp(58px, 7.6vw, 88px);
+  background: radial-gradient(ellipse at 50% 45%, rgba(30, 41, 72, 0.9) 0%, #060812 85%);
+  border: 1.5px solid rgba(148, 163, 184, 0.25);
+  border-radius: 6px;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 0 24px var(--led-glow, rgba(99, 102, 241, 0.45)), inset 0 0 20px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 0 28px var(--led-glow, rgba(6, 182, 212, 0.4)), inset 0 0 24px rgba(0, 0, 0, 0.88);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1114,25 +1232,67 @@ body {
 }
 
 .stage-deck-floor {
-  width: 100%;
+  width: 96%;
   display: flex;
   flex-direction: column;
   align-items: center;
   position: relative;
+  margin-top: -4px;
+}
+
+/* Stage Backline Silhouette: DJ Booth, Amp Risers & Wedge Monitors */
+.stage-backline-props {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  width: 78%;
+  padding: 0 16px;
+  margin-bottom: -1px;
+  position: relative;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.stage-dj-booth {
+  width: 56px;
+  height: 10px;
+  background: #0f1422;
+  border: 1px solid #263149;
+  border-bottom: none;
+  border-radius: 2px 2px 0 0;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.18);
+}
+
+.stage-riser {
+  width: 24px;
+  height: 11px;
+  background: #0b0f1a;
+  border: 1px solid #1e263b;
+  border-bottom: none;
+  border-radius: 2px 2px 0 0;
+}
+
+.stage-wedge {
+  width: 14px;
+  height: 6px;
+  background: #141a29;
+  border: 1px solid #2a3652;
+  border-bottom: none;
+  clip-path: polygon(15% 0%, 85% 0%, 100% 100%, 0% 100%);
 }
 
 .stage-floor-beam {
   width: 100%;
-  height: 2px;
-  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.6) 50%, transparent 100%);
-  box-shadow: 0 0 12px var(--led-glow, #818cf8);
+  height: 3px;
+  background: linear-gradient(90deg, transparent 0%, rgba(148, 163, 184, 0.35) 18%, rgba(255, 255, 255, 0.75) 50%, rgba(148, 163, 184, 0.35) 82%, transparent 100%);
+  box-shadow: 0 0 14px var(--led-glow, #38bdf8);
 }
 
 .stage-apron-wash {
-  width: 90%;
-  height: 16px;
-  background: linear-gradient(180deg, var(--led-wash, rgba(99, 102, 241, 0.25)) 0%, transparent 100%);
-  filter: blur(6px);
+  width: 92%;
+  height: 18px;
+  background: linear-gradient(180deg, var(--led-wash, rgba(6, 182, 212, 0.25)) 0%, transparent 100%);
+  filter: blur(7px);
   pointer-events: none;
 }
 
@@ -1354,7 +1514,7 @@ body {
   z-index: 20;
 }
 
-/* Stadium Bowl Tiers with Center Aisle */
+/* Stadium Bowl Tiers with 3-Wing Curved Aisles */
 .stadium-tier {
   display: flex;
   justify-content: center;
@@ -1367,46 +1527,59 @@ body {
 .tier-section {
   display: flex;
   align-items: center;
-  gap: clamp(3px, 0.55vw, 8px);
+  gap: clamp(3px, 0.5vw, 7px);
 }
 
 .stadium-aisle {
-  width: clamp(20px, 3.0vw, 42px);
+  width: clamp(28px, 3.8vw, 52px);
   height: 100%;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 2px;
   flex-shrink: 0;
   position: relative;
+}
+
+.tier-label {
+  font-family: monospace;
+  font-size: 0.48rem;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  color: rgba(148, 163, 184, 0.55);
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
 }
 
 .aisle-guide-light {
   width: 3px;
   height: 3px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.25);
-  box-shadow: 0 0 6px rgba(255, 255, 255, 0.45);
+  background: rgba(56, 189, 248, 0.35);
+  box-shadow: 0 0 6px rgba(56, 189, 248, 0.5);
 }
 
 /* Perspective Sizing & Natural Dimming for Distance */
 .tier-front {
   --tier-opacity: 1.0;
-  transform: scale(1.05);
-  margin-bottom: 2px;
+  transform: scale(1.06);
+  margin-bottom: 4px;
   z-index: 6;
 }
 
 .tier-mid-low {
   --tier-opacity: 0.98;
-  transform: scale(1.0);
-  margin-bottom: 2px;
+  transform: scale(1.01);
+  margin-bottom: 3px;
   z-index: 5;
 }
 
 .tier-mid {
   --tier-opacity: 0.94;
   transform: scale(0.96);
-  margin-bottom: 2px;
+  margin-bottom: 3px;
   z-index: 4;
 }
 
@@ -1424,17 +1597,17 @@ body {
   z-index: 2;
 }
 
-/* Curved Arc Crowd Phones (Viewport-Scaled to ~85% Width) */
+/* Curved Arc Crowd Phones with Stadium Seat Silhouettes */
 .crowd-phone {
-  width: clamp(16px, 2.2vw, 30px);
-  height: clamp(28px, 3.6vw, 50px);
-  background: #11141e;
-  border: 1.5px solid #232a3c;
+  width: clamp(15px, 2.05vw, 28px);
+  height: clamp(26px, 3.4vw, 46px);
+  background: #0d101b;
+  border: 1.5px solid #263147;
   border-radius: 5px;
   padding: 1.5px;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
   position: relative;
   flex-shrink: 0;
   cursor: pointer;
@@ -1444,6 +1617,19 @@ body {
   transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.15s ease, opacity 0.15s ease;
   animation: crowdSway 4.5s ease-in-out infinite alternate;
   animation-delay: calc(var(--jitter, 1) * 2s);
+}
+
+/* Stadium Seat Silhouette Behind Each Phone */
+.crowd-phone::before {
+  content: '';
+  position: absolute;
+  inset: -4px -3px -5px -3px;
+  background: linear-gradient(180deg, #161d2e 0%, #090c14 70%, #05070c 100%);
+  border: 1px solid rgba(51, 65, 85, 0.35);
+  border-radius: 7px 7px 4px 4px;
+  z-index: -1;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
 }
 
 @keyframes crowdSway {
@@ -1461,10 +1647,10 @@ body {
 .crowd-phone:hover {
   transform: translateY(calc(var(--arc-y, 0px) - 4px)) rotate(var(--arc-rot, 0deg)) scale(1.22);
   z-index: 30;
-  border-color: #6366f1;
+  border-color: #38bdf8;
   opacity: 1 !important;
   filter: brightness(1.25) !important;
-  box-shadow: 0 0 16px rgba(99, 102, 241, 0.8);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.8);
 }
 
 .crowd-notch {
@@ -1479,7 +1665,7 @@ body {
 .crowd-screen {
   flex: 1;
   background-color: var(--screen-c, #ef4444);
-  background-image: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.38) 0%, transparent 68%);
+  background-image: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.42) 0%, transparent 68%);
   border-radius: 3px;
   display: flex;
   align-items: center;
@@ -1514,30 +1700,63 @@ body {
   text-align: center;
 }
 
-/* Real Phone "YOU" Indicator & Halo Ring */
+/* Real Phone "YOU" Targeting Reticle & Callout */
 .crowd-phone.real-device-active {
-  border-color: #22c55e !important;
-  box-shadow: 0 0 0 2px #22c55e, 0 0 16px rgba(34, 197, 94, 1), 0 0 32px rgba(34, 197, 94, 0.6) !important;
-  transform: translateY(calc(var(--arc-y, 0px) - 5px)) rotate(var(--arc-rot, 0deg)) scale(1.3) !important;
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 0 2px #38bdf8, 0 0 18px rgba(56, 189, 248, 0.95), 0 0 36px rgba(34, 197, 94, 0.55) !important;
+  transform: translateY(calc(var(--arc-y, 0px) - 5px)) rotate(var(--arc-rot, 0deg)) scale(1.32) !important;
   z-index: 35 !important;
   opacity: 1 !important;
   filter: brightness(1.2) !important;
   animation: phonePulseHalo 1.4s infinite alternate ease-in-out;
 }
 
+.you-reticle {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 48px;
+  height: 48px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1.5px solid rgba(56, 189, 248, 0.85);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.55), inset 0 0 10px rgba(56, 189, 248, 0.35);
+  pointer-events: none;
+  z-index: 38;
+  animation: reticlePulse 1.8s ease-in-out infinite;
+}
+
+.you-reticle::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px dashed rgba(34, 197, 94, 0.6);
+}
+
+.crowd-phone.real-device-active .you-reticle {
+  display: block;
+}
+
+@keyframes reticlePulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.95; }
+  50% { transform: translate(-50%, -50%) scale(1.08); opacity: 0.6; }
+}
+
 @keyframes phonePulseHalo {
   0% {
-    box-shadow: 0 0 0 2px #22c55e, 0 0 12px rgba(34, 197, 94, 0.85);
+    box-shadow: 0 0 0 2px #38bdf8, 0 0 14px rgba(56, 189, 248, 0.85);
   }
   100% {
-    box-shadow: 0 0 0 4px #4ade80, 0 0 22px rgba(74, 222, 128, 1), 0 0 34px rgba(34, 197, 94, 0.5);
+    box-shadow: 0 0 0 3px #4ade80, 0 0 22px rgba(56, 189, 248, 1), 0 0 34px rgba(34, 197, 94, 0.5);
   }
 }
 
 .you-pin {
   display: none;
   position: absolute;
-  bottom: calc(100% + 4px);
+  bottom: calc(100% + 14px);
   left: 50%;
   transform: translateX(-50%);
   flex-direction: column;
@@ -1552,14 +1771,16 @@ body {
 }
 
 .you-text {
-  background: #22c55e;
-  color: #022c22;
-  font-size: 0.52rem;
+  background: rgba(11, 16, 28, 0.94);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.65);
+  font-family: monospace;
+  font-size: 0.5rem;
   font-weight: 900;
-  padding: 1px 4px;
-  border-radius: 3px;
-  letter-spacing: 0.6px;
-  box-shadow: 0 2px 8px rgba(34, 197, 94, 0.9);
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.85), 0 0 10px rgba(56, 189, 248, 0.45);
   white-space: nowrap;
 }
 
@@ -1568,7 +1789,7 @@ body {
   height: 0;
   border-left: 3px solid transparent;
   border-right: 3px solid transparent;
-  border-top: 4px solid #22c55e;
+  border-top: 4px solid #38bdf8;
   margin-top: -1px;
 }
 
@@ -1577,56 +1798,63 @@ body {
   50% { transform: translateX(-50%) translateY(-3px); }
 }
 
+/* Angled Volumetric Concert Spotlight Cones */
 .stadium-spotlight {
   position: absolute;
-  width: 140px;
-  height: 220px;
+  top: 10px;
+  width: 170px;
+  height: 290px;
   pointer-events: none;
-  opacity: 0.12;
-  filter: blur(22px);
+  clip-path: polygon(45% 0%, 55% 0%, 100% 100%, 0% 100%);
+  transform-origin: 50% 0%;
   z-index: 1;
+  mix-blend-mode: screen;
+}
+
+.stadium-spotlight.beam-far-left {
+  left: 16%;
+  opacity: 0.14;
+  background: linear-gradient(180deg, rgba(6, 182, 212, 0.85) 0%, rgba(6, 182, 212, 0.18) 45%, transparent 95%);
+  animation: beamSweepLeft 8s ease-in-out infinite alternate;
 }
 
 .stadium-spotlight.beam-left {
-  top: 0;
-  left: 8%;
-  background: radial-gradient(ellipse at 50% 0%, #6366f1 0%, transparent 75%);
-  animation: beamSweepLeft 7s ease-in-out infinite alternate;
+  left: 30%;
+  opacity: 0.18;
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.8) 0%, rgba(99, 102, 241, 0.22) 50%, transparent 95%);
+  animation: beamSweepLeft 6.5s ease-in-out infinite alternate-reverse;
 }
 
 .stadium-spotlight.beam-center {
-  top: 0;
   left: 50%;
+  width: 210px;
+  opacity: 0.14;
   transform: translateX(-50%);
-  background: radial-gradient(ellipse at 50% 0%, #a855f7 0%, transparent 80%);
-  opacity: 0.09;
+  background: linear-gradient(180deg, rgba(168, 85, 247, 0.75) 0%, rgba(99, 102, 241, 0.18) 50%, transparent 95%);
 }
 
 .stadium-spotlight.beam-right {
-  top: 0;
-  right: 8%;
-  background: radial-gradient(ellipse at 50% 0%, #06b6d4 0%, transparent 75%);
-  animation: beamSweepRight 7s ease-in-out infinite alternate;
+  right: 30%;
+  opacity: 0.18;
+  background: linear-gradient(180deg, rgba(168, 85, 247, 0.8) 0%, rgba(236, 72, 153, 0.22) 50%, transparent 95%);
+  animation: beamSweepRight 6.5s ease-in-out infinite alternate-reverse;
+}
+
+.stadium-spotlight.beam-far-right {
+  right: 16%;
+  opacity: 0.14;
+  background: linear-gradient(180deg, rgba(236, 72, 153, 0.85) 0%, rgba(236, 72, 153, 0.18) 45%, transparent 95%);
+  animation: beamSweepRight 8s ease-in-out infinite alternate;
 }
 
 @keyframes beamSweepLeft {
-  0% { transform: rotate(-12deg) translateX(-15px); }
-  100% { transform: rotate(15deg) translateX(30px); }
+  0% { transform: rotate(-16deg); }
+  100% { transform: rotate(8deg); }
 }
 
 @keyframes beamSweepRight {
-  0% { transform: rotate(12deg) translateX(15px); }
-  100% { transform: rotate(-15deg) translateX(-30px); }
-}
-
-@keyframes beamSweepLeft {
-  0% { transform: rotate(-12deg) translateX(-15px); }
-  100% { transform: rotate(15deg) translateX(30px); }
-}
-
-@keyframes beamSweepRight {
-  0% { transform: rotate(12deg) translateX(15px); }
-  100% { transform: rotate(-15deg) translateX(-30px); }
+  0% { transform: rotate(16deg); }
+  100% { transform: rotate(-8deg); }
 }
 
 /* Compact Bottom Arena Status Bar */
@@ -3407,10 +3635,19 @@ body {
     height: 86px;
   }
 
-  /* Stage LED Wall */
+  /* Stage Rig & LED Wall */
+  .concert-stage-rig {
+    width: clamp(260px, 94vw, 360px);
+    margin-bottom: 6px;
+  }
+  .stage-pa-array,
+  .truss-drop-cable,
+  .stage-backline-props {
+    display: none;
+  }
   .stage-led-wall {
-    width: clamp(260px, 92vw, 350px);
-    margin-bottom: 4px;
+    width: 100%;
+    margin-bottom: 2px;
   }
   .led-wall-screen {
     height: 48px;
@@ -3435,7 +3672,7 @@ body {
     height: 10px;
   }
 
-  /* Stadium Amphitheater (100 Phones Arc) */
+  /* Stadium Amphitheater (100 Phones 3-Wing Arc) */
   .stadium-arena {
     width: 100%;
     max-width: 100%;
@@ -3447,22 +3684,40 @@ body {
     margin-bottom: 1px;
   }
   .tier-section {
-    gap: 1.5px;
+    gap: 1.2px;
   }
   .stadium-aisle {
-    width: clamp(8px, 2.2vw, 14px);
+    width: clamp(6px, 1.8vw, 11px);
+  }
+  .tier-label {
+    display: none;
   }
   .aisle-guide-light {
     width: 2px;
     height: 2px;
   }
   .crowd-phone {
-    width: clamp(10px, 3.2vw, 14px);
-    height: clamp(18px, 5.6vw, 25px);
+    width: clamp(9.5px, 3.0vw, 13.5px);
+    height: clamp(17px, 5.2vw, 24px);
     border-width: 1px;
     border-radius: 3px;
     padding: 0.8px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+  }
+  .crowd-phone::before {
+    inset: -2px -1.5px -2.5px -1.5px;
+    border-radius: 4px;
+  }
+  .you-reticle {
+    width: 28px;
+    height: 28px;
+  }
+  .you-pin {
+    bottom: calc(100% + 8px);
+  }
+  .stadium-spotlight {
+    width: 90px;
+    height: 170px;
   }
   .crowd-notch {
     height: 1px;
@@ -3477,7 +3732,7 @@ body {
     display: none;
   }
   .you-text {
-    font-size: 0.45rem;
+    font-size: 0.42rem;
     padding: 1px 3px;
   }
 
@@ -3681,16 +3936,16 @@ body {
     gap: 1px;
   }
   .stadium-aisle {
-    width: 6px;
+    width: 5px;
   }
   .crowd-phone {
-    width: 9.2px;
-    height: 16px;
+    width: 8.8px;
+    height: 15.5px;
     padding: 0.5px;
     border-radius: 2px;
   }
-  .stage-led-wall {
-    width: 250px;
+  .concert-stage-rig {
+    width: 256px;
   }
   .led-main-text {
     font-size: 0.95rem;

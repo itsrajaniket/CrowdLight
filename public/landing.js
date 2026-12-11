@@ -170,10 +170,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const phase = ((elapsed - delay) % wavePeriod + wavePeriod) % wavePeriod;
         const norm = phase / wavePeriod; // 0 to 1
 
-        // Sharp wave crest using sin^6
+        // Sharp wave crest using sin^6 + Cyan -> Purple -> Magenta bowl gradient
         const crest = Math.pow(Math.sin(norm * Math.PI), 6);
-        const lightness = 22 + crest * 54; // 22% base to 76% peak brightness
-        const hue = 185 + Math.sin(norm * Math.PI) * 75; // Cyan (185) -> Indigo -> Magenta (260)
+        const lightness = 24 + crest * 52; // 24% base to 76% peak brightness
+        const rowMaxCol = 15 + p.row * 2;
+        const colRatio = rowMaxCol > 0 ? (p.col / rowMaxCol) : 0.5;
+        const hue = Math.round(186 + colRatio * 134 + Math.sin(norm * Math.PI) * 18); // Cyan (186) -> Purple -> Magenta (320)
 
         p.screenEl.style.transition = 'none';
         p.screenEl.style.backgroundColor = `hsl(${hue}, 95%, ${lightness}%)`;
